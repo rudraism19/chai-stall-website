@@ -30,7 +30,8 @@ function App() {
   const nav = [{ label: 'The menu', href: '#menu' }, { label: 'Our story', href: '#story' }, { label: 'Gallery', href: '#gallery' }, { label: 'Find us', href: '#visit' }]
   const closeNav = () => setMobileOpen(false)
 
-  return <div className="site-shell">
+  return <>
+    <div className="site-shell">
     <div className="top-strip"><span>☼ &nbsp; BREWED FRESH. SERVED WITH LOVE.</span><span className="top-right">YOUR EVERYDAY CHAI BREAK <span>✳</span></span></div>
     <header className="navbar">
       <a className="brand" href="#home" aria-label="Chai Adda home">
