@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { ArrowDown, ArrowRight, Clock3, Coffee, Instagram, MapPin, Menu as MenuIcon, Phone, X, Flame, Heart, Star } from 'lucide-react'
 import { menu, bites } from './data/menu'
 
@@ -10,7 +9,6 @@ const snackPhoto = photo('photo-1601050690597-df0568f70950', 900)
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [active, setActive] = useState('chai')
-  const [copied, setCopied] = useState(false)
   const whatsappNumber = '919876543210' // Replace with the stall's WhatsApp number, digits only.
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi! I would like to know more about your chai and menu.')}`
   const nav = [{ label: 'The menu', href: '#menu' }, { label: 'Our story', href: '#story' }, { label: 'Gallery', href: '#gallery' }, { label: 'Find us', href: '#visit' }]
