@@ -62,3 +62,16 @@ The official React integration is provided by the `unicornstudio` package. The p
 3. Set `VITE_RIVE_SRC=/animations/chai-cup.riv` in `.env`.
 
 Rive and Unicorn scenes are optional so the site remains buildable without user-created scene assets. The Shader Gradient runs as the built-in animated hero backdrop. The oversized Hindi copy uses Noto Serif Devanagari.
+
+
+## Dependency installation troubleshooting
+
+If TypeScript reports `Cannot find module 'lenis'`, `@rive-app/react-canvas`, `@shadergradient/react`, or `unicornstudio/react`, the dependencies have not been installed in the local checkout yet. Pull the latest `main` branch and run:
+
+```bash
+git pull origin main
+npm install
+npm run build
+```
+
+If the packages were previously installed against an older manifest, close the dev server, remove `node_modules` and `package-lock.json`, then run `npm install` again. Do not run `npm run build` before the install completes.
