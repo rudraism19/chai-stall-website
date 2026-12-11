@@ -1,4 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import Lenis from 'lenis'
+import { motion } from 'framer-motion'
+import { ChaiShader, UnicornBackdrop, RiveChai } from './components/VisualLayers'
 import { ArrowDown, ArrowRight, Clock3, Coffee, Instagram, MapPin, Menu as MenuIcon, Phone, X, Flame, Heart, Star } from 'lucide-react'
 import { menu, bites } from './data/menu'
 
@@ -7,6 +10,13 @@ const teaPhoto = photo('photo-1571934811356-5cc061b6821f', 1500)
 const snackPhoto = photo('photo-1601050690597-df0568f70950', 900)
 
 function App() {
+  useEffect(() => {
+    const lenis = new Lenis({ anchors: true, lerp: 0.085, smoothWheel: true })
+    let frame = 0
+    const raf = (time: number) => { lenis.raf(time); frame = requestAnimationFrame(raf) }
+    frame = requestAnimationFrame(raf)
+    return () => { cancelAnimationFrame(frame); lenis.destroy() }
+  }, [])
   const [mobileOpen, setMobileOpen] = useState(false)
   const [active, setActive] = useState('chai')
   const whatsappNumber = '919876543210' // Replace with the stall's WhatsApp number, digits only.
@@ -31,17 +41,24 @@ function App() {
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
           <div className="eyebrow"><span className="eyebrow-line"/> NOT JUST TEA. IT'S A FEELING.</div>
-          <h1>Thodi chai.<br/><em>Bahut saari</em><br/>baatein<span className="orange-dot">.</span></h1>
+          <motion.h1 initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, ease: 'easeOut' }}>Thodi chai.<br/><em>Bahut saari</em><br/>baatein<span className="orange-dot">.</span></motion.h1>
           <p className="hero-description">Some days need a little pause. Some conversations need one more cup. Pull up a stool — your chai is waiting.</p>
           <div className="hero-actions"><a href="#menu" className="button button-dark">Explore the menu <ArrowRight size={17}/></a><a className="text-link" href="#story">Our little story <ArrowDown size={15}/></a></div>
           <div className="hero-note"><span className="scribble">“Ek cup ho jaaye?”</span><span className="note-rule"/> <span>ALWAYS A GOOD IDEA</span></div>
         </div>
-        <div className="hero-art">
+        <div className="hero-art"><ChaiShader /><UnicornBackdrop />
           <div className="hero-photo-frame"><img src={teaPhoto} alt="Freshly poured Indian chai in a glass" /><div className="photo-stamp"><span>100%</span><small>MOOD<br/>FRESH</small></div></div>
           <div className="round-stamp"><span>GOOD CHAI</span><strong>GOOD<br/>VIBES</strong><span>ALL DAY LONG ✳</span></div>
           <div className="floating-note"><span>☕</span><div><strong>Made with pyaar</strong><small>and a pinch of adrak</small></div></div>
         </div>
         <div className="hero-bottom"><span>EST. WITH LOVE · EVERY SINGLE DAY</span><a href="#menu">SCROLL TO GET A SIP <ArrowDown size={14}/></a><span>01 — 04</span></div>
+      </section>
+
+      <section className="hindi-manifesto" aria-label="Chai is an emotion">
+        <div className="manifesto-top"><span>०१ / चाय का फलसफ़ा</span><span>MADE OF MOMENTS · NOT JUST MILK & TEA</span></div>
+        <div className="manifesto-word" aria-hidden="true">सुकून</div>
+        <div className="manifesto-bottom"><h2>चाय नहीं,<br/><em>एक एहसास है।</em></h2><p>किसी की सुबह, किसी की शाम।<br/>किसी की कहानी, किसी के नाम।</p><span className="manifesto-seal">गरम प्याली<br/>नरम बातें ✳</span></div>
+        <RiveChai />
       </section>
 
       <div className="ticker" aria-label="Chai, conversations and good times"><div className="ticker-track">{Array.from({length: 4}).map((_,i)=><span key={i}>CHAI PE CHARCHA <b>✳</b> GARMA GARAM <b>✳</b> GOOD MOOD ONLY <b>✳</b> EK AUR CUP? <b>✳</b></span>)}</div></div>
@@ -69,19 +86,19 @@ function App() {
       <section className="story-section" id="story">
         <div className="story-inner section-wrap">
           <div className="story-image"><img src={snackPhoto} alt="Fresh Indian street snack served with chai"/><div className="image-caption">A LITTLE BREAK, A BIG SMILE.</div></div>
-          <div className="story-copy"><div className="eyebrow light"><span className="eyebrow-line"/> OUR KIND OF PLACE</div><h2>Har din ki<br/><em>choti si khushi.</em></h2><p>We're the kind of place where the kettle is always on, strangers become regulars, and “bas five minutes” somehow turns into an hour.</p><p>No fancy rules. No big fuss. Just honest chai, familiar faces and conversations that make the day a little better.</p><a className="button button-cream" href="#visit">Come say hello <ArrowRight size={17}/></a><span className="story-scribble">baitho na, chai peete hain!</span></div>
+          <div className="story-copy"><div className="eyebrow light"><span className="eyebrow-line"/> OUR KIND OF PLACE</div><h2>हर घूँट में<br/><em>थोड़ा सा सुकून।</em></h2><p>We're the kind of place where the kettle is always on, strangers become regulars, and “bas five minutes” somehow turns into an hour.</p><p>No fancy rules. No big fuss. Just honest chai, familiar faces and conversations that make the day a little better.</p><a className="button button-cream" href="#visit">Come say hello <ArrowRight size={17}/></a><span className="story-scribble">baitho na, chai peete hain!</span></div>
         </div>
       </section>
 
       <section className="values-section section-wrap">
-        <div className="values-intro"><div className="eyebrow"><span className="eyebrow-line"/> THE TAPRI PROMISE</div><h2>Chhoti chhoti<br/><em>khushiyaan.</em></h2></div>
+        <div className="values-intro"><div className="eyebrow"><span className="eyebrow-line"/> THE TAPRI PROMISE</div><h2>छोटी-छोटी<br/><em>खुशियाँ।</em></h2></div>
         <div className="value-card"><span className="value-icon"><Flame/></span><h3>Always fresh</h3><p>Every cup brewed fresh, never a compromise on the good stuff.</p></div>
         <div className="value-card"><span className="value-icon"><Heart/></span><h3>Made with pyaar</h3><p>A little extra care goes into every pour, every single time.</p></div>
         <div className="value-card"><span className="value-icon"><Star/></span><h3>Full of adda</h3><p>Come for the chai, stay for the stories. There's room for everyone.</p></div>
       </section>
 
       <section className="gallery-section section-wrap" id="gallery">
-        <div className="section-heading gallery-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> LITTLE MOMENTS, BIG FEELINGS</div><h2>Life happens over <em>chai.</em></h2></div><span className="scribble">Catch you at the tapri ↗</span></div>
+        <div className="section-heading gallery-heading"><div><div className="eyebrow"><span className="eyebrow-line"/> LITTLE MOMENTS, BIG FEELINGS</div><h2>किस्से भी <em>चाय जैसे।</em></h2></div><span className="scribble">Catch you at the tapri ↗</span></div>
         <div className="gallery-grid">
           <figure className="gallery-large"><img src={photo('photo-1576092768241-dec231879fc3')} alt="A cup of steaming tea"/><figcaption>01 / THE PERFECT POUR</figcaption></figure>
           <figure><img src={photo('photo-1544787219-7f47	ccd690ad'.replace(/\s/g,''))} alt="Warm cup of tea"/><figcaption>02 / SLOW DOWN</figcaption></figure>
@@ -91,7 +108,7 @@ function App() {
 
       <section className="visit-section" id="visit">
         <div className="visit-inner section-wrap">
-          <div className="visit-copy"><div className="eyebrow light"><span className="eyebrow-line"/> YOUR STOOL IS WAITING</div><h2>Chai thandi<br/>ho rahi hai. <em>Come over!</em></h2><p>Find your corner, grab your favourite cup, and let's make an ordinary day feel a little special.</p><div className="visit-details"><div><MapPin/><span><small>FIND OUR TAPRI</small><strong>ADD YOUR STALL ADDRESS</strong></span></div><div><Clock3/><span><small>WHEN THE KETTLE'S ON</small><strong>ADD OPENING HOURS</strong></span></div><div><Phone/><span><small>JUST A CALL AWAY</small><strong>ADD PHONE NUMBER</strong></span></div></div><div className="visit-actions"><a className="button button-cream" href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp us <ArrowRight size={16}/></a><a className="visit-link" href="https://maps.google.com/?q=chai+stall+near+me" target="_blank" rel="noreferrer">Get directions ↗</a></div></div>
+          <div className="visit-copy"><div className="eyebrow light"><span className="eyebrow-line"/> YOUR STOOL IS WAITING</div><h2>चाय ठंडी हो रही है।<br/><em>आ जाओ!</em></h2><p>Find your corner, grab your favourite cup, and let's make an ordinary day feel a little special.</p><div className="visit-details"><div><MapPin/><span><small>FIND OUR TAPRI</small><strong>ADD YOUR STALL ADDRESS</strong></span></div><div><Clock3/><span><small>WHEN THE KETTLE'S ON</small><strong>ADD OPENING HOURS</strong></span></div><div><Phone/><span><small>JUST A CALL AWAY</small><strong>ADD PHONE NUMBER</strong></span></div></div><div className="visit-actions"><a className="button button-cream" href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp us <ArrowRight size={16}/></a><a className="visit-link" href="https://maps.google.com/?q=chai+stall+near+me" target="_blank" rel="noreferrer">Get directions ↗</a></div></div>
           <div className="visit-graphic"><div className="cup-illustration"><span>☕</span><i/><i/><i/></div><div className="visit-circle">GOOD CHAI<br/><strong>GOOD DAYS</strong><br/>✳ SINCE ALWAYS ✳</div><span className="visit-hand">ek cup aur?</span></div>
         </div>
       </section>
