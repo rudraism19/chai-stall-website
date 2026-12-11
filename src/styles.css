@@ -190,3 +190,19 @@ html.lenis,html.lenis body{height:auto}
  .unicorn-backdrop{inset:8% -5%}
 }
 @media(prefers-reduced-motion:reduce){.manifesto-word{transform:translate(-50%,-50%)}}
+
+
+/* Scroll-linked floating chai glass */
+.hero-art{overflow:visible}
+.parallax-tea-glass{position:absolute;z-index:4;left:-7%;top:34%;width:112px;height:178px;pointer-events:none;filter:drop-shadow(0 20px 18px rgba(49,27,15,.22));will-change:transform}
+.tea-glass-rim{position:absolute;top:19px;left:8px;width:96px;height:15px;border:2px solid rgba(255,248,235,.88);border-bottom:1px solid rgba(255,248,235,.35);border-radius:50%;background:rgba(255,255,255,.12);z-index:4}
+.tea-liquid{position:absolute;left:15px;top:27px;width:82px;height:135px;overflow:hidden;border:2px solid rgba(255,248,235,.72);border-top:0;border-radius:8px 8px 24px 24px;background:linear-gradient(90deg,#7b351c 0%,#b65b2d 25%,#d88a49 53%,#8a3c20 100%);clip-path:polygon(0 0,100% 0,89% 100%,11% 100%)}
+.tea-liquid:before{content:'';position:absolute;top:0;left:-8%;width:116%;height:12px;border-radius:50%;background:linear-gradient(90deg,#a34d27,#e7a45f,#8c3d20);border-bottom:2px solid rgba(255,224,183,.45)}
+.tea-crema{position:absolute;top:8px;left:16px;width:43px;height:7px;border-radius:50%;background:rgba(255,210,151,.45);filter:blur(2px)}
+.tea-glass-shine{position:absolute;z-index:3;left:24px;top:38px;width:8px;height:100px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.04));transform:rotate(2deg);filter:blur(1px)}
+.tea-glass-base{position:absolute;bottom:8px;left:22px;width:68px;height:9px;border:2px solid rgba(255,248,235,.65);border-radius:50%;background:rgba(255,255,255,.12)}
+.tea-steam{position:absolute;z-index:5;top:-16px;width:9px;height:34px;border-left:2px solid rgba(255,248,235,.85);border-radius:50%;filter:blur(.3px);animation:teaSteam 2.8s ease-in-out infinite}
+.steam-one{left:39px}.steam-two{left:57px;top:-24px;animation-delay:.7s}.steam-three{left:74px;top:-13px;animation-delay:1.3s}
+@keyframes teaSteam{0%{transform:translateY(13px) scaleY(.7);opacity:0}45%{opacity:.8}100%{transform:translateY(-12px) scaleY(1.2);opacity:0}}
+@media(max-width:680px){.parallax-tea-glass{width:78px;height:135px;transform-origin:center;left:-5%;top:38%;scale:.78}.tea-glass-rim{left:6px;width:68px;height:12px;top:16px}.tea-liquid{left:11px;top:22px;width:58px;height:101px}.tea-glass-shine{left:18px;top:31px;height:76px}.tea-glass-base{left:16px;bottom:6px;width:48px}.tea-steam{top:-13px;height:26px}.steam-one{left:28px}.steam-two{left:42px;top:-19px}.steam-three{left:54px;top:-10px}}
+@media(prefers-reduced-motion:reduce){.tea-steam{animation:none;opacity:.45}.parallax-tea-glass{transform:none!important}}
