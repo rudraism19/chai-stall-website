@@ -194,39 +194,13 @@ html.lenis,html.lenis body{height:auto}
 
 
 /* One real chai glass travels through the entire page on scroll */
-.global-chai-parallax{position:fixed;z-index:7;right:5.5vw;top:31vh;width:clamp(100px,13vw,178px);height:auto;pointer-events:none;transform-origin:50% 60%;filter:drop-shadow(0 18px 20px rgba(37,22,14,.25));will-change:transform}
-.global-chai-parallax img{display:block;width:100%;height:auto;object-fit:contain}
+.global-chai-parallax{position:fixed;z-index:999;right:clamp(18px,7vw,100px);top:27vh;width:clamp(112px,14vw,190px);height:auto;pointer-events:none;transform-origin:50% 60%;filter:drop-shadow(0 22px 24px rgba(37,22,14,.32));will-change:transform}
+.global-chai-parallax img{display:block;width:100%;height:auto;object-fit:contain;animation:chaiGlassFloat 3.2s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes chaiGlassFloat{0%,100%{translate:0 0}50%{translate:0 -11px}}
 .global-chai-steam{position:absolute;top:-13%;width:7%;height:20%;border-left:2px solid rgba(255,244,224,.78);border-radius:50%;filter:blur(.7px);animation:globalSteam 2.8s ease-in-out infinite}
 .global-chai-steam.steam-a{left:34%}.global-chai-steam.steam-b{left:49%;top:-19%;animation-delay:.65s}.global-chai-steam.steam-c{left:64%;top:-12%;animation-delay:1.25s}
 @keyframes globalSteam{0%{transform:translateY(12px) scaleY(.7);opacity:0}45%{opacity:.75}100%{transform:translateY(-14px) scaleY(1.2);opacity:0}}
-@media(max-width:760px){.global-chai-parallax{right:2vw;top:34vh;width:clamp(78px,22vw,116px);opacity:.9}}
-@media(max-width:420px){.global-chai-parallax{right:0;top:36vh;width:82px;opacity:.78}}
-@media(prefers-reduced-motion:reduce){.global-chai-parallax{transform:none!important}.global-chai-steam{animation:none;opacity:.35}}
+@media(max-width:760px){.global-chai-parallax{right:2vw;top:32vh;width:clamp(82px,23vw,124px);opacity:.96}}
+@media(max-width:420px){.global-chai-parallax{right:2px;top:34vh;width:78px;opacity:.92}}
+@media(prefers-reduced-motion:reduce){.global-chai-parallax{transform:none!important}.global-chai-steam{animation:none;opacity:.35}.global-chai-parallax img{animation:none}}
 
-
-/* Real transparent chai glass: fixed layer follows scroll progress across the full page */
-.global-chai-glass{
-  position:fixed;
-  z-index:30;
-  top:27vh;
-  right:clamp(18px,6vw,92px);
-  width:clamp(92px,11vw,158px);
-  height:auto;
-  object-fit:contain;
-  pointer-events:none;
-  user-select:none;
-  filter:drop-shadow(0 18px 18px rgba(39,22,13,.2));
-  transform-origin:50% 60%;
-  will-change:transform;
-}
-@media(max-width:680px){
-  .global-chai-glass{
-    top:31vh;
-    right:7px;
-    width:clamp(70px,19vw,112px);
-    opacity:.94;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .global-chai-glass{filter:drop-shadow(0 8px 10px rgba(39,22,13,.14))}
-}
