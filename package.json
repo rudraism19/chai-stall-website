@@ -14,10 +14,10 @@
     "react-dom": "^18.3.1",
     "framer-motion": "^11.15.0",
     "lenis": "^1.3.30",
-    "unicornstudio": "latest",
-    "@rive-app/react-canvas": "^4.42.0",
+    "unicornstudio": "^2.6.3",
+    "@rive-app/react-canvas": "^4.43.0",
     "@shadergradient/react": "^2.4.20",
-    "@react-three/fiber": "^8.17.10",
+    "@react-three/fiber": "^8.18.0",
     "three": "^0.170.0",
     "three-stdlib": "^2.35.12",
     "camera-controls": "^2.9.0"
