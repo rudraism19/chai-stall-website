@@ -10,7 +10,6 @@ const teaPhoto = photo('photo-1571934811356-5cc061b6821f', 1500)
 const snackPhoto = photo('photo-1601050690597-df0568f70950', 900)
 
 function App() {
-  const { scrollY } = useScroll()
   const { scrollYProgress } = useScroll()
   const glassY = useTransform(scrollYProgress, [0, 1], [-34, 54])
   const glassX = useTransform(scrollYProgress, [0, 0.5, 1], [0, -28, 12])
