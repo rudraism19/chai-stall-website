@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Lenis from 'lenis'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { ChaiShader, UnicornBackdrop, RiveChai } from './components/VisualLayers'
 import { ArrowDown, ArrowRight, Clock3, Coffee, Instagram, MapPin, Menu as MenuIcon, Phone, X, Flame, Heart, Star } from 'lucide-react'
 import { menu, bites } from './data/menu'
@@ -10,6 +10,10 @@ const teaPhoto = photo('photo-1571934811356-5cc061b6821f', 1500)
 const snackPhoto = photo('photo-1601050690597-df0568f70950', 900)
 
 function App() {
+  const { scrollY } = useScroll()
+  const teaY = useTransform(scrollY, [0, 1400], [0, 250])
+  const teaRotate = useTransform(scrollY, [0, 1400], [-9, 12])
+  const teaScale = useTransform(scrollY, [0, 700, 1400], [1, 1.08, 0.96])
   useEffect(() => {
     const lenis = new Lenis({ anchors: true, lerp: 0.085, smoothWheel: true })
     let frame = 0
@@ -47,6 +51,10 @@ function App() {
           <div className="hero-note"><span className="scribble">“Ek cup ho jaaye?”</span><span className="note-rule"/> <span>ALWAYS A GOOD IDEA</span></div>
         </div>
         <div className="hero-art"><ChaiShader /><UnicornBackdrop />
+          <motion.div className="parallax-tea-glass" style={{ y: teaY, rotate: teaRotate, scale: teaScale }} aria-label="A glass of hot chai floating with the scroll effect" role="img">
+            <span className="tea-steam steam-one"/><span className="tea-steam steam-two"/><span className="tea-steam steam-three"/>
+            <div className="tea-glass-rim"/><div className="tea-liquid"><span className="tea-crema"/></div><div className="tea-glass-shine"/><div className="tea-glass-base"/>
+          </motion.div>
           <div className="hero-photo-frame"><img src={teaPhoto} alt="Freshly poured Indian chai in a glass" /><div className="photo-stamp"><span>100%</span><small>MOOD<br/>FRESH</small></div></div>
           <div className="round-stamp"><span>GOOD CHAI</span><strong>GOOD<br/>VIBES</strong><span>ALL DAY LONG ✳</span></div>
           <div className="floating-note"><span>☕</span><div><strong>Made with pyaar</strong><small>and a pinch of adrak</small></div></div>
