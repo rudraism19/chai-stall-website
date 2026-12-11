@@ -7,7 +7,7 @@ export const menu: MenuItem[] = [
   { name: 'Kulhad Chai', detail: 'Slow sips, earthy notes, old-school feels.', price: '₹30', tag: 'Must try' },
   { name: 'Lemon Tea', detail: 'Light, bright and freshly brewed.', price: '₹20' },
 ]
-export const bites = [
+export const bites: MenuItem[] = [
   { name: 'Bun Maska', detail: 'Soft bun, generous butter.', price: '₹30' },
   { name: 'Samosa', detail: 'Crispy outside, spicy inside.', price: '₹15' },
   { name: 'Toast & Butter', detail: 'A simple classic with chai.', price: '₹25' },
