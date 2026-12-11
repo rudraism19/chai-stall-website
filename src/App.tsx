@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ChaiShader, UnicornBackdrop, RiveChai } from './components/VisualLayers'
@@ -10,6 +10,12 @@ const teaPhoto = photo('photo-1571934811356-5cc061b6821f', 1500)
 const snackPhoto = photo('photo-1601050690597-df0568f70950', 900)
 
 function App() {
+  const mainRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: mainRef, offset: ['start start', 'end end'] })
+  const teaX = useTransform(scrollYProgress, [0, 0.28, 0.55, 0.82, 1], [0, -72, 38, -48, 0])
+  const teaY = useTransform(scrollYProgress, [0, 0.25, 0.5, 0.75, 1], [0, 95, -35, 85, 0])
+  const teaRotate = useTransform(scrollYProgress, [0, 0.25, 0.5, 0.75, 1], [-9, 7, -5, 11, 0])
+  const teaScale = useTransform(scrollYProgress, [0, 0.35, 0.7, 1], [1, 1.12, 0.94, 1.04])
   const { scrollYProgress } = useScroll()
   const glassY = useTransform(scrollYProgress, [0, 1], [-34, 54])
   const glassX = useTransform(scrollYProgress, [0, 0.5, 1], [0, -28, 12])
@@ -46,7 +52,7 @@ function App() {
       <img src="/images/chai-glass.webp" alt="" />
       <span className="global-chai-steam steam-a"/><span className="global-chai-steam steam-b"/><span className="global-chai-steam steam-c"/>
     </motion.div>
-    <main>
+    <main ref={mainRef}>
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
           <div className="eyebrow"><span className="eyebrow-line"/> NOT JUST TEA. IT'S A FEELING.</div>
@@ -123,6 +129,15 @@ function App() {
         </div>
       </section>
     </main>
+
+    <motion.img
+      className="global-chai-glass"
+      src="/images/chai-glass.webp"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      style={{ x: teaX, y: teaY, rotate: teaRotate, scale: teaScale }}
+    />
 
     <footer className="footer"><div className="footer-main section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Coffee size={22}/></span><span><strong>chai adda<span className="brand-dot">.</span></strong><small>THE NEIGHBOURHOOD TAPRI</small></span></a><p>Good chai. Better conversations.<br/>See you at the tapri.</p><div className="footer-social"><a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a><a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone/></a></div></div><div className="footer-bottom section-wrap"><span>© {new Date().getFullYear()} CHAI ADDA. MADE WITH ☕ & PYAAR.</span><a href="#home">BACK TO TOP ↑</a><span>DESIGNED FOR GOOD TIMES.</span></div></footer>
   </div>
