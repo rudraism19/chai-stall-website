@@ -11,9 +11,11 @@ const snackPhoto = photo('photo-1601050690597-df0568f70950', 900)
 
 function App() {
   const { scrollY } = useScroll()
-  const teaY = useTransform(scrollY, [0, 1400], [0, 250])
-  const teaRotate = useTransform(scrollY, [0, 1400], [-9, 12])
-  const teaScale = useTransform(scrollY, [0, 700, 1400], [1, 1.08, 0.96])
+  const { scrollYProgress } = useScroll()
+  const glassY = useTransform(scrollYProgress, [0, 1], [-34, 54])
+  const glassX = useTransform(scrollYProgress, [0, 0.5, 1], [0, -28, 12])
+  const glassRotate = useTransform(scrollYProgress, [0, 0.5, 1], [-8, 7, -4])
+  const glassScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.92, 1.08, 0.96])
   useEffect(() => {
     const lenis = new Lenis({ anchors: true, lerp: 0.085, smoothWheel: true })
     let frame = 0
@@ -41,6 +43,10 @@ function App() {
       {mobileOpen && <nav className="mobile-nav">{nav.map(item => <a key={item.href} href={item.href} onClick={closeNav}>{item.label}</a>)}<a href={whatsappUrl}>Let's have chai ↗</a></nav>}
     </header>
 
+    <motion.div className="global-chai-parallax" style={{ y: glassY, x: glassX, rotate: glassRotate, scale: glassScale }} aria-hidden="true">
+      <img src="/images/chai-glass.webp" alt="" />
+      <span className="global-chai-steam steam-a"/><span className="global-chai-steam steam-b"/><span className="global-chai-steam steam-c"/>
+    </motion.div>
     <main>
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
@@ -51,10 +57,7 @@ function App() {
           <div className="hero-note"><span className="scribble">“Ek cup ho jaaye?”</span><span className="note-rule"/> <span>ALWAYS A GOOD IDEA</span></div>
         </div>
         <div className="hero-art"><ChaiShader /><UnicornBackdrop />
-          <motion.div className="parallax-tea-glass" style={{ y: teaY, rotate: teaRotate, scale: teaScale }} aria-label="A glass of hot chai floating with the scroll effect" role="img">
-            <span className="tea-steam steam-one"/><span className="tea-steam steam-two"/><span className="tea-steam steam-three"/>
-            <div className="tea-glass-rim"/><div className="tea-liquid"><span className="tea-crema"/></div><div className="tea-glass-shine"/><div className="tea-glass-base"/>
-          </motion.div>
+          
           <div className="hero-photo-frame"><img src={teaPhoto} alt="Freshly poured Indian chai in a glass" /><div className="photo-stamp"><span>100%</span><small>MOOD<br/>FRESH</small></div></div>
           <div className="round-stamp"><span>GOOD CHAI</span><strong>GOOD<br/>VIBES</strong><span>ALL DAY LONG ✳</span></div>
           <div className="floating-note"><span>☕</span><div><strong>Made with pyaar</strong><small>and a pinch of adrak</small></div></div>
