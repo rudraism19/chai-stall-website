@@ -11,10 +11,11 @@ const snackPhoto = photo('photo-1601050690597-df0568f70950', 900)
 
 function App() {
   const { scrollYProgress } = useScroll()
-  const glassY = useTransform(scrollYProgress, [0, 1], [-34, 54])
-  const glassX = useTransform(scrollYProgress, [0, 0.5, 1], [0, -28, 12])
-  const glassRotate = useTransform(scrollYProgress, [0, 0.5, 1], [-8, 7, -4])
-  const glassScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.92, 1.08, 0.96])
+  // Deliberately pronounced travel so the glass visibly moves from section to section.
+  const glassY = useTransform(scrollYProgress, [0, 0.22, 0.48, 0.74, 1], [-70, 190, -45, 170, 15])
+  const glassX = useTransform(scrollYProgress, [0, 0.22, 0.48, 0.74, 1], [0, -145, 105, -125, 0])
+  const glassRotate = useTransform(scrollYProgress, [0, 0.22, 0.48, 0.74, 1], [-12, 18, -13, 16, -5])
+  const glassScale = useTransform(scrollYProgress, [0, 0.22, 0.48, 0.74, 1], [0.88, 1.12, 0.94, 1.1, 0.9])
   useEffect(() => {
     const lenis = new Lenis({ anchors: true, lerp: 0.085, smoothWheel: true })
     let frame = 0
@@ -123,15 +124,6 @@ function App() {
         </div>
       </section>
     </main>
-
-    <motion.img
-      className="global-chai-glass"
-      src="/images/chai-glass.webp"
-      alt=""
-      aria-hidden="true"
-      draggable={false}
-      style={{ x: glassX, y: glassY, rotate: glassRotate, scale: glassScale }}
-    />
 
     <footer className="footer"><div className="footer-main section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Coffee size={22}/></span><span><strong>chai adda<span className="brand-dot">.</span></strong><small>THE NEIGHBOURHOOD TAPRI</small></span></a><p>Good chai. Better conversations.<br/>See you at the tapri.</p><div className="footer-social"><a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a><a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone/></a></div></div><div className="footer-bottom section-wrap"><span>© {new Date().getFullYear()} CHAI ADDA. MADE WITH ☕ & PYAAR.</span><a href="#home">BACK TO TOP ↑</a><span>DESIGNED FOR GOOD TIMES.</span></div></footer>
   </div>
