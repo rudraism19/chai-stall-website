@@ -130,7 +130,7 @@ function App() {
       alt=""
       aria-hidden="true"
       draggable={false}
-      style={{ x: teaX, y: teaY, rotate: teaRotate, scale: teaScale }}
+      style={{ x: glassX, y: glassY, rotate: glassRotate, scale: glassScale }}
     />
 
     <footer className="footer"><div className="footer-main section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Coffee size={22}/></span><span><strong>chai adda<span className="brand-dot">.</span></strong><small>THE NEIGHBOURHOOD TAPRI</small></span></a><p>Good chai. Better conversations.<br/>See you at the tapri.</p><div className="footer-social"><a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a><a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone/></a></div></div><div className="footer-bottom section-wrap"><span>© {new Date().getFullYear()} CHAI ADDA. MADE WITH ☕ & PYAAR.</span><a href="#home">BACK TO TOP ↑</a><span>DESIGNED FOR GOOD TIMES.</span></div></footer>
