@@ -14,7 +14,7 @@ function App() {
   // Deliberately pronounced travel so the glass visibly moves from section to section.
   const glassY = useTransform(scrollYProgress, [0, 0.22, 0.48, 0.74, 1], [-70, 190, -45, 170, 15])
   const glassX = useTransform(scrollYProgress, [0, 0.22, 0.48, 0.74, 1], [0, -145, 105, -125, 0])
-  const glassRotate = useTransform(scrollYProgress, [0, 0.22, 0.48, 0.74, 1], [-12, 18, -13, 16, -5])
+  const glassRotate = useTransform(scrollYProgress, [0, 0.22, 0.48, 0.74, 1], [0, 12, -10, 8, 0])
   const glassScale = useTransform(scrollYProgress, [0, 0.22, 0.48, 0.74, 1], [0.88, 1.12, 0.94, 1.1, 0.9])
   useEffect(() => {
     const lenis = new Lenis({ anchors: true, lerp: 0.085, smoothWheel: true })
@@ -126,7 +126,7 @@ function App() {
     <footer className="footer"><div className="footer-main section-wrap"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Coffee size={22}/></span><span><strong>chai adda<span className="brand-dot">.</span></strong><small>THE NEIGHBOURHOOD TAPRI</small></span></a><p>Good chai. Better conversations.<br/>See you at the tapri.</p><div className="footer-social"><a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a><a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone/></a></div></div><div className="footer-bottom section-wrap"><span>© {new Date().getFullYear()} CHAI ADDA. MADE WITH ☕ & PYAAR.</span><a href="#home">BACK TO TOP ↑</a><span>DESIGNED FOR GOOD TIMES.</span></div></footer>
   </div>
     <motion.div className="global-chai-parallax" style={{ y: glassY, x: glassX, rotate: glassRotate, scale: glassScale }} aria-hidden="true">
-      <img src="/images/chai-glass.webp" alt="" />
+      <img src="/images/chai-glass-clean.webp?v=2" alt="" />
       <span className="global-chai-steam steam-a"/><span className="global-chai-steam steam-b"/><span className="global-chai-steam steam-c"/>
     </motion.div>
   </>
