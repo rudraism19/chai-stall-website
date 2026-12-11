@@ -36,3 +36,29 @@ Update the sample menu and prices in `src/data/menu.ts`. In `src/App.tsx`, repla
 
 ## Deploy
 Import this repository into Vercel. Use the default Vite settings and deploy.
+
+
+## Experimental motion and visual layer
+
+This version adds a Basement Studio-inspired editorial treatment, oversized Hindi/Devanagari typography, Lenis smooth scrolling, a warm Shader Gradient canvas, and optional Unicorn Studio and Rive embeds.
+
+### Install and run
+```bash
+npm install
+npm run dev
+npm run build
+```
+
+### Optional Unicorn Studio scene
+1. Publish a scene in Unicorn Studio.
+2. Copy its project embed ID.
+3. Put it in `.env` as `VITE_UNICORN_PROJECT_ID=your_project_id`.
+
+The official React integration is provided by the `unicornstudio` package. The page uses a no-scene fallback until a project ID is supplied.
+
+### Optional Rive animation
+1. Export a `.riv` animation from Rive.
+2. Place it at `public/animations/chai-cup.riv`.
+3. Set `VITE_RIVE_SRC=/animations/chai-cup.riv` in `.env`.
+
+Rive and Unicorn scenes are optional so the site remains buildable without user-created scene assets. The Shader Gradient runs as the built-in animated hero backdrop. The oversized Hindi copy uses Noto Serif Devanagari.
